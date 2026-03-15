@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Love Soundies</title>
+
+<style>
+
+body{
+margin:0;
+background:#0a0f1a;
+font-family:sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+height:100vh;
+overflow:hidden;
+color:white;
+}
+
+/* TREASURE CHEST */
+
+#chest{
+width:220px;
+height:150px;
+background:linear-gradient(#8b5a2b,#5a3a1a);
+border:6px solid gold;
+border-radius:15px;
+position:relative;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:20px;
+}
+
+#lid{
+position:absolute;
+top:-70px;
+width:240px;
+height:70px;
+background:linear-gradient(#8b5a2b,#5a3a1a);
+border:6px solid gold;
+border-bottom:none;
+border-radius:20px 20px 0 0;
+transition:0.7s;
+}
+
+/* OPEN */
+
+.open #lid{
+transform:rotateX(120deg);
+transform-origin:bottom;
+}
+
+/* DOLPHIN IMAGE */
+
+#dolphin{
+width:420px;
+max-width:90%;
+display:none;
+margin-top:30px;
+}
+
+/* TITLE */
+
+#title{
+font-size:50px;
+margin-top:20px;
+opacity:0;
+transition:1s;
+}
+
+/* STAR */
+
+.star{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:blink 1s infinite alternate;
+}
+
+@keyframes blink{
+from{opacity:0.2}
+to{opacity:1}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="chest">
+<div id="lid"></div>
+Click
+</div>
+
+<img id="dolphin" src="dolphin.jpg">
+
+<div id="title">✨ Soundness ✨</div>
+
+<script>
+
+let chest=document.getElementById("chest")
+let dolphin=document.getElementById("dolphin")
+let title=document.getElementById("title")
+
+/* CLICK CHEST */
+
+chest.onclick=function(){
+
+chest.classList.add("open")
+
+setTimeout(()=>{
+
+chest.style.display="none"
+
+dolphin.style.display="block"
+
+title.style.opacity=1
+
+createStars()
+
+},800)
+
+}
+
+/* STARS */
+
+function createStars(){
+
+for(let i=0;i<120;i++){
+
+let star=document.createElement("div")
+star.className="star"
+
+star.style.left=Math.random()*window.innerWidth+"px"
+star.style.top=Math.random()*window.innerHeight+"px"
+
+star.style.animationDuration=(Math.random()*2+1)+"s"
+
+document.body.appendChild(star)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
